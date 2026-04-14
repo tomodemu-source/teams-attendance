@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出欠管理 - タブ設定</title>
+  <script src="https://res.cdn.office.net/teams-js/2.24.0/js/MicrosoftTeams.min.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .config-container {
+      text-align: center;
+      padding: 2rem;
+    }
+    h2 { margin-bottom: 0.5rem; color: #6366f1; }
+    p { color: #666; font-size: 14px; }
+    .status { margin-top: 1rem; font-size: 12px; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="config-container">
+    <h2>📋 出欠管理アプリ</h2>
+    <p>「保存」ボタンをクリックしてタブを追加してください。</p>
+    <div class="status" id="status">初期化中...</div>
+  </div>
+  <script>
+    (function() {
+      var statusEl = document.getElementById('status');
+      
+      function initTeams() {
+        if (typeof microsoftTeams === 'undefined') {
+          statusEl.textContent = 'Teams SDK の読み込みを待機中...';
+          setTimeout(initTeams, 500);
+          return;
+        }
+
+        microsoftTeams.app.initialize().then(function() {
+          statusEl.textContent = '✅ 準備完了';
+
+          microsoftTeams.pages.config.registerOnSaveHandler(function(saveEvent) {
+            microsoftTeams.pages.config.setConfig({
+              suggestedDisplayName: "出欠管理",
+              entityId: "attendanceTab",
+              contentUrl: window.location.origin + "/",
+              websiteUrl: window.location.origin + "/"
+            });
+            saveEvent.notifySuccess();
+          });
+
+          microsoftTeams.pages.config.setValidityState(true);
+        }).catch(function(err) {
+          statusEl.textContent = 'エラー: ' + err.message;
+          // Fallback: try older API
+          try {
+            microsoftTeams.initialize(function() {
+              microsoftTeams.settings.registerOnSaveHandler(function(saveEvent) {
+                microsoftTeams.settings.setSettings({
+                  suggestedDisplayName: "出欠管理",
+                  entityId: "attendanceTab",
+                  contentUrl: window.location.origin + "/",
+                  websiteUrl: window.location.origin + "/"
+                });
+                saveEvent.notifySuccess();
+              });
+              microsoftTeams.settings.setValidityState(true);
+              statusEl.textContent = '✅ 準備完了 (v1)';
+            });
+          } catch(e) {
+            statusEl.textContent = 'SDK初期化失敗';
+          }
+        });
+      }
+
+      // Start initialization
+      if (document.readyState === 'complete') {
+        initTeams();
+      } else {
+        window.addEventListener('load', initTeams);
+      }
+    })();
+  </script>
+</body>
+</html>

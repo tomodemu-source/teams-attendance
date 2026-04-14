@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.2",
+  "id": "e422c54f-1246-4cb4-9721-cb9da76fa65e",
+  "packageName": "com.antigravity.teamsattendance",
+  "developer": {
+    "name": "Demura Laboratory",
+    "websiteUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
+    "privacyUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
+    "termsOfUseUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "出欠管理",
+    "full": "Teams出欠管理アプリ"
+  },
+  "description": {
+    "short": "クラスの出欠を管理します",
+    "full": "生徒の出欠確認および教師向けの名簿管理と一括CSVダウンロード機能を提供するアプリです。"
+  },
+  "accentColor": "#6366f1",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/config.html",
+      "canUpdateConfiguration": true,
+      "scopes": ["team", "groupChat"]
+    }
+  ],
+  "staticTabs": [
+    {
+      "entityId": "attendanceTab",
+      "name": "出欠管理",
+      "contentUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["bvtxo-202-209-7-30.run.pinggy-free.link"]
+}
