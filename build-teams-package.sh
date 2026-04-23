@@ -44,7 +44,7 @@ cat << EOF > .teams/manifest.json
   "accentColor": "#6366f1",
   "configurableTabs": [
     {
-      "configurationUrl": "$URL/",
+      "configurationUrl": "$URL/config.html",
       "canUpdateConfiguration": true,
       "scopes": [
         "team"

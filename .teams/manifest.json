@@ -1,14 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
   "manifestVersion": "1.16",
-  "version": "1.0.2",
+  "version": "1.0.0",
   "id": "e422c54f-1246-4cb4-9721-cb9da76fa65e",
   "packageName": "com.antigravity.teamsattendance",
   "developer": {
     "name": "Demura Laboratory",
-    "websiteUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
-    "privacyUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
-    "termsOfUseUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/"
+    "websiteUrl": "https://tomodemu-source.github.io/teams-attendance",
+    "privacyUrl": "https://tomodemu-source.github.io/teams-attendance/privacy",
+    "termsOfUseUrl": "https://tomodemu-source.github.io/teams-attendance/terms"
   },
   "icons": {
     "color": "color.png",
@@ -25,19 +25,28 @@
   "accentColor": "#6366f1",
   "configurableTabs": [
     {
-      "configurationUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/config.html",
+      "configurationUrl": "https://tomodemu-source.github.io/teams-attendance/config.html",
       "canUpdateConfiguration": true,
-      "scopes": ["team", "groupChat"]
+      "scopes": [
+        "team"
+      ]
     }
   ],
   "staticTabs": [
     {
-      "entityId": "attendanceTab",
+      "entityId": "attendanceData",
       "name": "出欠管理",
-      "contentUrl": "https://bvtxo-202-209-7-30.run.pinggy-free.link/",
-      "scopes": ["personal"]
+      "contentUrl": "https://tomodemu-source.github.io/teams-attendance/",
+      "scopes": [
+        "personal"
+      ]
     }
   ],
-  "permissions": ["identity", "messageTeamMembers"],
-  "validDomains": ["bvtxo-202-209-7-30.run.pinggy-free.link"]
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "tomodemu-source.github.io"
+  ]
 }
